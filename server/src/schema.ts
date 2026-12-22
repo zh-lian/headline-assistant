@@ -1,4 +1,4 @@
-// Drizzle schema for 辛辣天蠍稿標助手.
+// Drizzle schema for 稿標助手.
 // headline_history: one row per generation (or imported legacy record).
 // is_spicy is nullable: legacy IndexedDB records never stored it (unknown).
 // titles: JSON array of { text, count, compliant } parsed on the server.

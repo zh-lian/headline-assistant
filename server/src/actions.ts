@@ -1,4 +1,4 @@
-// Actions for 辛辣天蠍稿標助手 — ported from zh-lian/news-ai
+// Actions for 稿標助手 — ported from zh-lian/news-ai
 // (headline assistant + history only). Prompts live in ./prompts.ts,
 // verbatim from the original server.js; generation runs on Muse inference.
 
@@ -412,7 +412,7 @@ export const Actions = {
           ? `headline-history-${args.id}.json`
           : `headline-history-${stamp}.json`,
         json: JSON.stringify(
-          { app: "xin-la-tian-xie-gao-biao-zhu-shou", exportedAt: new Date().toISOString(), records },
+          { app: "headline-assistant", exportedAt: new Date().toISOString(), records },
           null,
           2,
         ),
