@@ -1,7 +1,7 @@
 {
   "description": "A TV news headline assistant for a Taiwanese video journalist: paste a rough news draft, choose social/politics/life desk, generate anchor intro and T2 titles, with history records.",
   "entry": "client/dist/index.html",
-  "name": "辛辣天蠍稿標助手",
+  "name": "稿標助手",
   "platformVersion": 33,
   "runtime": "typescript",
   "slug": "xin-la-tian-xie-gao-biao-zhu-shou"
