@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+/* 深淺色綁定系統偏好（prefers-color-scheme）：淺色為預設 token，
+   系統深色時覆寫為新聞台黑紅風。紅主色兩邊保留；ok/warn 在淺色
+   加深以維持徽章與警告文字對比。 */
+:root {
+  color-scheme: light;
+  --bg: #f3f3f4;
+  --surface: #ffffff;
+  --surface-2: #e9e9ec;
+  --text: #17171a;
+  --dim: #55555e;
+  --border: #d9d9de;
+  --accent: #d90500;
+  --accent-hot: #d91414;
+  --on-accent: #ffffff;
+  --ok: #0e7c44;
+  --warn: #b35400;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  font-family:
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a0b;
+    --surface: #161618;
+    --surface-2: #1e1e21;
+    --text: #f5f5f4;
+    --dim: #a1a1aa;
+    --border: #2b2b2e;
+    --accent: #e10600;
+    --accent-hot: #ff2020;
+    --on-accent: #ffffff;
+    --ok: #2fbf71;
+    --warn: #ff8a00;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@keyframes spicy-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px var(--accent-hot);
+  }
+  50% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-hot) 45%, transparent);
+  }
+}
+
+.spicy-glow {
+  animation: spicy-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spicy-glow {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--accent-hot);
+  }
+}
+
+/* Phone tap targets: at least 36px tall. */
+@layer base {
+  button,
+  [role="button"],
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
